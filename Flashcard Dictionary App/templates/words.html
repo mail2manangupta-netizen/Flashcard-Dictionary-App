@@ -1,0 +1,35 @@
+{% include 'header.html' %}
+
+<div class="flip-card text-center p-4 {% if show_answer %}flipped{% endif %}">
+    <div class="card-inner">
+
+        <div class="card-front">
+            <h3>{{ word }}</h3>
+
+            <form method="POST">
+                <button name="action" value="knew" class="btn btn-success">
+                    Already Knew
+                </button>
+
+                <button name="action" value="didnt" class="btn btn-danger"
+                        onclick="this.form.style.animation='delaySubmit 0.4s forwards'; return true;">
+                    Didn't Know
+                </button>
+            </form>
+        </div>
+
+        <div class="card-back">
+            <h3>{{ word }}</h3>
+            <p>{{ meaning }}</p>
+
+            <form method="POST">
+                <button name="action" value="next" class="btn btn-primary">
+                    Next
+                </button>
+            </form>
+        </div>
+
+    </div>
+</div>
+
+{% include 'footer.html' %}

@@ -1,0 +1,24 @@
+{% include 'header.html' %}
+
+<div class="container mt-5 pb-5">
+    <h1 class="mb-4">🎉 “Perfect Run!”</h1>
+    {% if not weak_words %}
+    <ul class="list-group list-group-flush">
+        <li class="list-group-item">
+            <strong>You didn’t mark any words as difficult today. That’s actually impressive.</strong><br>
+        </li>
+    </ul>
+    {% else %}
+    <h1 class="mb-4">📚 Words you learned today</h1>
+    <ul class="list-group list-group-flush">
+        {% for word in weak_words %}
+        <li class="list-group-item">
+            <strong>{{ word['word'] }}</strong><br>
+            <span class="text-muted">{{ word['meaning'] }}</span>
+        </li>
+        {% endfor %}
+    </ul>
+    {% endif %}
+</div>
+
+{% include 'footer.html' %}
